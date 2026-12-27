@@ -1,7 +1,11 @@
 import os
+import requests 
+from datetime import datetime
+from pathlib import Path
 import pytest
 from playwright.sync_api import Page
 
+SCREENSHOTS_DIR = Path("screenshots")
 
 @pytest.fixture
 def page(browser, request):
@@ -9,10 +13,8 @@ def page(browser, request):
 
     yield page
 
-    # TODO: если тест завершился с ошибкой, сохранить скриншот
-    # Подсказка: используйте request.node.rep_call.failed
-    # Скриншоты сохраняйте в папку screenshots/
-
+    if request.node.rep_call.failed:
+        page.screenshot(path=f"screenshots/{request.node.name}.png")
     page.close()
 
 
